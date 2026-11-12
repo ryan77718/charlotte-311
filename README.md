@@ -10,6 +10,7 @@ The plan and background are in [charlotte-311-handoff.md](charlotte-311-handoff.
 |---|---|
 | `output/preview.html` | Double-click to open. Headline numbers, repeat-miss street blocks, the district picture, data checks and caveats. |
 | `powerbi/` | Tables to load into Power BI Desktop, explained in [powerbi/DATA_DICTIONARY.md](powerbi/DATA_DICTIONARY.md). |
+| `output/District_1_repeat_misses_FY2026.pdf` | A one-page summary for a council district office: street blocks only. |
 | `output/local/` | Address-level detail. **Stays on this computer.** Not for sharing. |
 
 None of the data goes into git. The only things built from it that do are the two report screenshots below, which show street blocks at most.
@@ -30,6 +31,7 @@ Claude runs these. They are listed so anyone can repeat the work.
 uv sync
 uv run python -m clt311.download    # about 35 minutes; can be stopped and rerun
 uv run python -m clt311.build       # about a minute
+uv run python -m clt311.summary --district 1   # one-page PDF, needs Microsoft Edge
 ```
 
 1. **Download** (`src/clt311/download.py`). Pages through the city's public data service 7,500 rows at a time, with a one-second pause between requests. Each page is saved as a Parquet file in `data/raw/`. It records the server's row count at the start and the end.
