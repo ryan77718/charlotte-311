@@ -12,7 +12,15 @@ The plan and background are in [charlotte-311-handoff.md](charlotte-311-handoff.
 | `powerbi/` | Tables to load into Power BI Desktop, explained in [powerbi/DATA_DICTIONARY.md](powerbi/DATA_DICTIONARY.md). |
 | `output/local/` | Address-level detail. **Stays on this computer.** Not for sharing. |
 
-None of the data, nor anything built from it, goes into git.
+None of the data goes into git. The only things built from it that do are the two report screenshots below, which show street blocks at most.
+
+## The Power BI report
+
+Built by hand in Power BI Desktop from the tables in `powerbi/`, following [powerbi/WALKTHROUGH.md](powerbi/WALKTHROUGH.md).
+
+![Overview page: requests by district, type and year](powerbi/Report%20Overview.png)
+
+![Repeat misses page, fiscal 2026, District 1](powerbi/Report%20Repeat%20Misses%20District%201.png)
 
 ## How it runs
 
@@ -49,6 +57,7 @@ uv run python -m clt311.build       # about a minute
 - **Times are Eastern clock time stored as if they were UTC.** Read as stored, requests peak 8 a.m. to 4 p.m. on weekdays, so they are used as stored with no time-zone shift. (The handoff assumed real UTC; the data says otherwise.)
 - **The city's fiscal-year labels agree with the dates read as stored** on every row, which supports the reading above.
 - **`BLOCK_NO` is the house number,** not a block. Street blocks are worked out from it. 78 house numbers are impossible (above 99,999) and are treated as missing.
+- **Some ZIP codes are mistyped.** 4,037 rows have a ZIP that can't be a Charlotte-area ZIP (28000 to 28299): typos such as 29209, a South Carolina ZIP, for 28209, or ZIPs cut short such as 282. 981 are corrected, because the same county parcel (844) or, failing that, the same street address in the same council district (137) appears elsewhere in the data with exactly one Charlotte-area ZIP. The other 3,056 are left as entered. The original ZIP is kept alongside. One typo had split District 1's worst block for fiscal 2026, the 700 block of Marsh Rd, into two smaller rows.
 - **Request numbers are unique**: 3,464,403 rows, 3,464,403 numbers.
 - **"311 DOCUMENT" requests are filed under Housing and Neighborhood Services** but are residents asking for documents. They get their own group.
 - **"NON_RECYCLABLE ITEMS" is very likely bulky-item pickup** (some carry the title "Generated Multiplex Bulky"). It is about two-thirds of all requests. Many are created in batches at 11:30 p.m.

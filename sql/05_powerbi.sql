@@ -86,8 +86,9 @@ SELECT fiscal_year, street_block, street, zip_code, council_district, incidents,
        is_repeat_block, rank_in_city, rank_in_district
 FROM missed_by_block_fy;
 
-COPY pbi_requests            TO 'powerbi/requests.parquet'             (FORMAT parquet, COMPRESSION zstd);
-COPY pbi_request_type        TO 'powerbi/request_types.parquet'        (FORMAT parquet);
-COPY pbi_place               TO 'powerbi/places.parquet'               (FORMAT parquet);
-COPY pbi_date                TO 'powerbi/dates.parquet'                (FORMAT parquet);
-COPY pbi_missed_street_blocks TO 'powerbi/missed_street_blocks.parquet' (FORMAT parquet);
+-- Snappy compression: the format every Parquet reader handles, Power BI included.
+COPY pbi_requests             TO 'powerbi/requests.parquet'             (FORMAT parquet, COMPRESSION snappy);
+COPY pbi_request_type         TO 'powerbi/request_types.parquet'        (FORMAT parquet, COMPRESSION snappy);
+COPY pbi_place                TO 'powerbi/places.parquet'               (FORMAT parquet, COMPRESSION snappy);
+COPY pbi_date                 TO 'powerbi/dates.parquet'                (FORMAT parquet, COMPRESSION snappy);
+COPY pbi_missed_street_blocks TO 'powerbi/missed_street_blocks.parquet' (FORMAT parquet, COMPRESSION snappy);

@@ -189,6 +189,11 @@ def write(database: Path, *, headline_fy: int, pulled: dt.date, finished: bool) 
     )
     missed_types = q("SELECT request_type, count(*) FROM missed_reports GROUP BY 1 ORDER BY 2 DESC")
     cities = q("SELECT city, requests, no_council_district FROM qc_city_values ORDER BY requests DESC")
+    zips = one("SELECT zip_looks_wrong, fixed_from_parcel, fixed_from_street_address, left_as_entered FROM qc_zip_fixes")
+    zip_examples = q("SELECT zip_code_as_entered, zip_code, requests FROM qc_zip_fix_examples LIMIT 5")
+    zip_missed_fy = one(
+        f"SELECT count(*) FROM missed_reports WHERE zip_fixed_from IS NOT NULL AND fiscal_year_from_date = {fy}"
+    )[0]
     con.close()
 
     server_end = manifest.get("server_count_at_end") or manifest.get("server_count_at_start")
@@ -315,6 +320,13 @@ def write(database: Path, *, headline_fy: int, pulled: dt.date, finished: bool) 
         f"<li><b>Address.</b> {num(s['missing_address'])} rows have no address; {num(s['missing_house_number'])} have no usable house number, "
         f"so no street block. That includes {num(s['implausible_house_number'])} impossible house numbers (above 99,999, such as 8,742,212), "
         f"which look like typos.</li>",
+        f"<li><b>ZIP codes.</b> {num(zips[0])} rows have a ZIP that can't be a Charlotte-area ZIP (28000 to 28299): "
+        f"a typo such as 29209, a South Carolina ZIP, or a ZIP cut short such as 282. "
+        f"{num(zips[1] + zips[2])} were corrected because the same county parcel ({num(zips[1])}) or, failing that, the same "
+        f"street address in the same council district ({num(zips[2])}) appears elsewhere with exactly one Charlotte-area ZIP. "
+        f"The other {num(zips[3])} are left as entered. Most common corrections: "
+        + "; ".join(f"{esc(a)} to {esc(b)} ({num(n)})" for a, b, n in zip_examples)
+        + f". {num(zip_missed_fy)} of fiscal {fy}'s missed-collection reports were among those corrected.</li>",
         f"<li><b>Town.</b> {num(s['outside_charlotte_or_blank_city'])} rows give a town other than Charlotte, or none: "
         + "; ".join(f"{esc(c or 'blank')} {num(n)}" for c, n, _ in [r for r in cities if r[0] != "CHARLOTTE"][:6]) + ".</li>",
         f"<li><b>Staff-entered.</b> {num(s['staff_reported'])} rows are marked as observed by city staff in the field rather than reported by residents. "

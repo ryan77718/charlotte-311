@@ -63,7 +63,7 @@ One row per 311 request. About 3.5 million rows.
 | `council_district` | City council district, as recorded. Blank for some rows. |
 | `neighborhood_area` | The city's Neighborhood Profile Area number. |
 | `cmpd_division` | Police patrol division. |
-| `zip_code` | Five-digit ZIP code. |
+| `zip_code` | Five-digit ZIP code. Where the city's record had a mistyped ZIP (outside 28000 to 28299, or cut short) and the same county parcel or street address appears elsewhere with one Charlotte-area ZIP, that ZIP is used. Other mistyped ZIPs are left as entered. |
 | `street` | Street name with direction and type, such as "S MINT ST". Blank for sensitive request types. |
 | `street_block` | Hundred-block, such as "1700 block of S MINT ST". Blank for sensitive request types and where the house number is missing. |
 
@@ -89,7 +89,7 @@ One row per street block per fiscal year that had at least one missed-collection
 | Column | Meaning |
 |---|---|
 | `fiscal_year` | Fiscal year of the misses. |
-| `street_block`, `street`, `zip_code`, `council_district` | Where. |
+| `street_block`, `street`, `zip_code`, `council_district` | Where. The ZIP is corrected as in `places`. |
 | `incidents` | Missed-collection incidents. One incident is one address, one service, one week: two reports about the same missed garbage pickup in the same week count once. |
 | `reports` | Missed-collection reports as people made them. |
 | `weeks_with_a_miss` | Separate weeks with at least one miss on the block. |

@@ -9,3 +9,5 @@ logs/
 output/
 powerbi/*.parquet
 powerbi/*.csv
+# Power BI report files hold a copy of the data
+*.pbix

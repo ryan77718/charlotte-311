@@ -84,6 +84,25 @@ SELECT
 FROM requests
 GROUP BY ALL;
 
+-- ZIP codes outside the Charlotte area or cut short, and what was done.
+CREATE OR REPLACE TABLE qc_zip_fixes AS
+SELECT
+    count(*) FILTER (WHERE zip_looks_wrong)                                  AS zip_looks_wrong,
+    count(*) FILTER (WHERE zip_fixed_from = 'parcel')                        AS fixed_from_parcel,
+    count(*) FILTER (WHERE zip_fixed_from = 'street address')                AS fixed_from_street_address,
+    count(*) FILTER (WHERE zip_looks_wrong AND zip_fixed_from IS NULL)       AS left_as_entered,
+    count(*) FILTER (WHERE zip_fixed_from IS NOT NULL
+                       AND address_key IS DISTINCT FROM full_address)        AS address_key_updated
+FROM requests;
+
+-- The most common corrections, ZIP to ZIP (no addresses).
+CREATE OR REPLACE TABLE qc_zip_fix_examples AS
+SELECT zip_code_as_entered, zip_code, count(*) AS requests
+FROM requests
+WHERE zip_fixed_from IS NOT NULL
+GROUP BY ALL
+ORDER BY requests DESC, zip_code_as_entered;
+
 -- Town or city on the address, as recorded.
 CREATE OR REPLACE TABLE qc_city_values AS
 SELECT city, count(*) AS requests, count(*) FILTER (WHERE council_district IS NULL) AS no_council_district
