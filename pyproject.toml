@@ -1,0 +1,14 @@
+[project]
+name = "clt311"
+version = "0.1.0"
+description = "Charlotte 311 service requests: download, data checks, repeat-miss finder and Power BI tables"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.0",
+    "pyarrow>=26.0.1",
+]
+
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"

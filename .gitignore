@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded and derived data stay on this computer
+data/
+logs/
+output/
+powerbi/*.parquet
+powerbi/*.csv
