@@ -2,8 +2,6 @@
 
 A first look at the City of Charlotte's public 311 service requests (about 3.5 million since July 2016). The main question: where do residents keep reporting missed trash and recycling pickups? The project also produces clean tables for a Power BI report.
 
-The plan and background are in [charlotte-311-handoff.md](charlotte-311-handoff.md).
-
 ## What you get
 
 | File | What it is |
@@ -25,7 +23,7 @@ Built by hand in Power BI Desktop from the tables in `powerbi/`, following [powe
 
 ## How it runs
 
-Claude runs these. They are listed so anyone can repeat the work.
+To repeat the work:
 
 ```
 uv sync
@@ -56,7 +54,7 @@ uv run python -m clt311.summary --district 1   # one-page PDF, needs Microsoft E
 
 ## Findings about the data itself
 
-- **Times are Eastern clock time stored as if they were UTC.** Read as stored, requests peak 8 a.m. to 4 p.m. on weekdays, so they are used as stored with no time-zone shift. (The handoff assumed real UTC; the data says otherwise.)
+- **Times are Eastern clock time stored as if they were UTC.** Read as stored, requests peak 8 a.m. to 4 p.m. on weekdays, so they are used as stored with no time-zone shift. (The original plan assumed real UTC; the data says otherwise.)
 - **The city's fiscal-year labels agree with the dates read as stored** on every row, which supports the reading above.
 - **`BLOCK_NO` is the house number,** not a block. Street blocks are worked out from it. 78 house numbers are impossible (above 99,999) and are treated as missing.
 - **Some ZIP codes are mistyped.** 4,037 rows have a ZIP that can't be a Charlotte-area ZIP (28000 to 28299): typos such as 29209, a South Carolina ZIP, for 28209, or ZIPs cut short such as 282. 981 are corrected, because the same county parcel (844) or, failing that, the same street address in the same council district (137) appears elsewhere in the data with exactly one Charlotte-area ZIP. The other 3,056 are left as entered. The original ZIP is kept alongside. One typo had split District 1's worst block for fiscal 2026, the 700 block of Marsh Rd, into two smaller rows.

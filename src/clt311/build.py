@@ -75,7 +75,7 @@ def main() -> int:
         con.execute(sql_file.read_text(encoding="utf-8"))
         log(f"{sql_file.name} done in {time.perf_counter() - started:.1f}s")
 
-    # Address-level repeat misses: for Ryan's own use, never shared.
+    # Address-level repeat misses: kept on this computer, never shared.
     local_file = LOCAL_OUTPUT / f"repeat_miss_addresses_FY{headline_fy}.csv"
     con.execute(
         f"""
